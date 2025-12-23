@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSYT Esports | India's Ultimate Esports Arena</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        :root {
+            --primary-bg: #0F172A;
+            --secondary-bg: #1E293B;
+            --text-primary: #E2E8F0;
+            --text-secondary: #94A3B8;
+            --accent-color: #FACC15;
+            --border-color: #334155;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Utility Classes */
+        .text-accent { color: var(--accent-color); }
+        .bg-accent { background-color: var(--accent-color); color: #000; }
+        .bg-secondary-custom { background-color: var(--secondary-bg); }
+        
+        /* Navbar */
+        .navbar {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.8rem 0;
+        }
+
+        .navbar-brand img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-color);
+            margin-right: 10px;
+        }
+
+        .nav-link {
+            color: var(--text-primary) !important;
+            font-weight: 500;
+            margin: 0 10px;
+        }
+
+        .nav-link:hover { color: var(--accent-color) !important; }
+
+        .btn-download {
+            background-color: var(--accent-color);
+            color: #000;
+            font-weight: 700;
+            border-radius: 8px;
+            padding: 10px 24px;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(250, 204, 21, 0.4);
+            background-color: #eab308;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 120px 0 60px;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-img-container {
+            margin-top: 50px;
+            perspective: 1000px;
+        }
+
+        .hero-img {
+            max-width: 800px;
+            width: 90%;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Slider Section */
+        .swiper {
+            width: 100%;
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        .swiper-slide {
+            background-position: center;
+            background-size: cover;
+            width: 600px; /* Base width */
+            aspect-ratio: 16 / 9; /* Strict 16:9 Ratio */
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+        }
+
+        .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Step Cards */
+        .step-card {
+            background: var(--primary-bg);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            border-radius: 20px;
+            position: relative;
+            transition: var(--transition);
+            height: 100%;
+            z-index: 1;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+        }
+
+        .step-number {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 5rem;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.03);
+            z-index: -1;
+        }
+
+        /* Feature Section */
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        /* FAQ */
+        .accordion-item {
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            margin-bottom: 10px;
+            border-radius: 10px !important;
+            overflow: hidden;
+        }
+
+        .accordion-button {
+            background-color: var(--secondary-bg);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: var(--secondary-bg);
+            color: var(--accent-color);
+            box-shadow: none;
+        }
+
+        .accordion-body { color: var(--text-secondary); }
+
+        /* Footer & Modals */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            color: var(--text-secondary);
+        }
+
+        .modal-content {
+            background-color: var(--secondary-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Mobile Sticky Bar */
+        .mobile-sticky-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.95);
+            padding: 15px;
+            z-index: 1000;
+            border-top: 1px solid var(--border-color);
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-sticky-bar { display: block; }
+            .hero-section { padding-bottom: 100px; }
+            .swiper-slide { width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-white" href="#">
+                <img src="https://i.ibb.co/99jkv3qt/IMG-20251222-WA0009.jpg" alt="Logo">
+                HSYT Esports
+            </a>
+            <button class="navbar-toggler shadow-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="bi bi-list text-white fs-1"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#how-to-play">How to Play</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">More</a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item" href="#faq">FAQ</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#privacyModal">Privacy Policy</a></li>
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms & Conditions</a></li>
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#fairPlayModal">Fair Play Policy</a></li>
+                            <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#refundModal">Refund Policy</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a href="https://www.mediafire.com/file/9fhr59g979df3qs/HSYT-ESPORTS_X_PRO.apk/file" class="btn-download">Download App</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section container">
+        <div class="animate__animated animate__fadeInUp">
+            <h1 class="hero-title">India's Ultimate <span class="text-accent">Esports Arena</span> is Here</h1>
+            <p class="lead text-secondary mx-auto mb-4" style="max-width: 700px;">
+                Join thousands of players in high-stakes tournaments. Turn your gaming skills into real rewards with HSYT Esports. Fast, secure, and built for champions.
+            </p>
+            <div class="d-flex flex-column align-items-center gap-3">
+                <a href="https://www.mediafire.com/file/9fhr59g979df3qs/HSYT-ESPORTS_X_PRO.apk/file" class="btn-download px-5 py-3 fs-5">Download & Start Playing</a>
+                <span class="badge bg-secondary-custom p-2 px-3 text-accent border border-warning">Get ₹5 FREE on Signup!</span>
+            </div>
+            <div class="hero-img-container">
+                <img src="https://i.ibb.co/99jkv3qt/IMG-20251222-WA0009.jpg" alt="Hero App Preview" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-secondary-custom py-5">
+        <div class="container text-center mb-4">
+            <h2 class="fw-bold">Tournaments for Your <span class="text-accent">Favorite Games</span></h2>
+        </div>
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="https://i.ibb.co/93WNq28k/IMG-20251222-WA0010.jpg" alt="Game 1">
+                </div>
+                <div class="swiper-slide">
+                    <img src="https://i.ibb.co/LhDjSJk2/IMG-20251222-WA0007.jpg" alt="Game 2">
+                </div>
+                <div class="swiper-slide">
+                    <img src="https://i.ibb.co/v4dWkL4N/IMG-20251222-WA0008.jpg" alt="Game 3">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-to-play" class="py-5 container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">How It <span class="text-accent">Works</span></h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <i class="bi bi-phone feature-icon"></i>
+                    <h4>Download & Register</h4>
+                    <p class="text-secondary">Install the APK, create your profile in seconds, and verify your mobile number.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <i class="bi bi-trophy feature-icon"></i>
+                    <h4>Join a Tournament</h4>
+                    <p class="text-secondary">Browse through various daily matches and join using your sign-up bonus or wallet.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <i class="bi bi-wallet2 feature-icon"></i>
+                    <h4>Play, Win & Withdraw</h4>
+                    <p class="text-secondary">Dominate the leaderboard and withdraw your winnings instantly to your UPI or Bank.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="bg-secondary-custom py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-md-6">
+                    <div class="d-flex gap-4">
+                        <i class="bi bi-shield-check feature-icon"></i>
+                        <div>
+                            <h4 class="fw-bold">100% Secure & Fair Play</h4>
+                            <p class="text-secondary">Our advanced anti-cheat systems and manual moderation ensure every match is played fairly without any hackers.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex gap-4">
+                        <i class="bi bi-lightning-charge feature-icon"></i>
+                        <div>
+                            <h4 class="fw-bold">Instant Withdrawals</h4>
+                            <p class="text-secondary">Don't wait for your money. Get your winnings transferred to your account within minutes of the match ending.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex gap-4">
+                        <i class="bi bi-people feature-icon"></i>
+                        <div>
+                            <h4 class="fw-bold">Generous Referral Program</h4>
+                            <p class="text-secondary">Invite your friends to the arena and earn massive rewards every time they join a paid tournament.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex gap-4">
+                        <i class="bi bi-headset feature-icon"></i>
+                        <div>
+                            <h4 class="fw-bold">24/7 Customer Support</h4>
+                            <p class="text-secondary">Our dedicated support team is available around the clock via chat and email to resolve any issues you face.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Frequently Asked <span class="text-accent">Questions</span></h2>
+        </div>
+        <div class="accordion mx-auto" id="faqAccordion" style="max-width: 800px;">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                        Is playing on HSYT Esports legal in India?
+                    </button>
+                </h2>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Yes, esports and games of skill are legally protected across most Indian states. However, users from states where skill gaming is restricted (like Assam or Odisha) are advised not to join paid matches.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                        How do I withdraw my winnings?
+                    </button>
+                </h2>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        You can withdraw your winnings to your UPI ID or Bank Account instantly. Go to the 'Wallet' section in the app, click 'Withdraw', and enter the desired amount.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                        Are there free tournaments available?
+                    </button>
+                </h2>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                    <div class="accordion-body">
+                        Absolutely! We host daily "Free-Entry" tournaments where you can practice and win small prize pools to build your wallet balance without any investment.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container">
+            <h5 class="fw-bold text-white mb-3">HSYT Esports</h5>
+            <p class="small text-secondary mb-4">HSYT Esports is the premier platform for professional gaming tournaments. Join the revolution and play among the best.</p>
+            <div class="d-flex justify-content-center gap-3 mb-4">
+                <a href="#" data-bs-toggle="modal" data-bs-target="#privacyModal" class="text-decoration-none text-secondary small">Privacy</a>
+                <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal" class="text-decoration-none text-secondary small">Terms</a>
+                <a href="#" data-bs-toggle="modal" data-bs-target="#refundModal" class="text-decoration-none text-secondary small">Refunds</a>
+            </div>
+            <p class="small mb-0">&copy; 2025 HSYT Esports. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="mobile-sticky-bar">
+        <a href="https://www.mediafire.com/file/9fhr59g979df3qs/HSYT-ESPORTS_X_PRO.apk/file" class="btn btn-download w-100 py-3 shadow-lg">
+            Download & Get ₹5 Bonus
+        </a>
+    </div>
+
+    <div class="modal fade" id="privacyModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Privacy Policy</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>1. Introduction</h6>
+                    <p>At <span class="text-accent fw-bold">[HSYT ESPORTS]</span>, we respect your privacy and are committed to protecting your personal data. This policy explains how we collect and use your information when you use our app.</p>
+                    <h6>2. Data Collection</h6>
+                    <p><span class="text-accent fw-bold">[HSYT ESPORTS]</span> collects information such as your name, mobile number, and device details to provide a secure gaming environment.</p>
+                    <h6>3. Data Security</h6>
+                    <p>We implement industry-standard security measures to ensure that your data is not accessed by unauthorized third parties.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="termsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Terms & Conditions</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>1. Eligibility</h6>
+                    <p>Users must be 18 years or older to participate in paid tournaments on <span class="text-accent fw-bold">[HSYT ESPORTS]</span>.</p>
+                    <h6>2. Account Responsibility</h6>
+                    <p>You are responsible for maintaining the confidentiality of your <span class="text-accent fw-bold">[HSYT ESPORTS]</span> account credentials.</p>
+                    <h6>3. Usage Rules</h6>
+                    <p>Any attempt to manipulate game results or use unauthorized software will lead to permanent suspension from <span class="text-accent fw-bold">[HSYT ESPORTS]</span>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="fairPlayModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Fair Play Policy</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><span class="text-accent fw-bold">[HSYT ESPORTS]</span> is built on the foundation of sportsmanship and fairness. We have zero tolerance for cheating.</p>
+                    <ul>
+                        <li>Use of emulators or external scripts is strictly prohibited on <span class="text-accent fw-bold">[HSYT ESPORTS]</span>.</li>
+                        <li>Teaming up with opponents will result in immediate disqualification.</li>
+                        <li><span class="text-accent fw-bold">[HSYT ESPORTS]</span> monitors all match data to ensure a level playing field.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="refundModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Refund & Cancellation Policy</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Refunds at <span class="text-accent fw-bold">[HSYT ESPORTS]</span> are handled as follows:</p>
+                    <ul>
+                        <li>If a tournament is cancelled by <span class="text-accent fw-bold">[HSYT ESPORTS]</span>, entry fees are refunded instantly to your wallet.</li>
+                        <li>User-initiated cancellations for joined matches are not eligible for refunds.</li>
+                        <li>For failed transactions, please contact support within 24 hours.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        var swiper = new Swiper(".mySwiper", {
+            slidesPerView: "auto",
+            centeredSlides: true,
+            spaceBetween: 30,
+            loop: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+        });
+
+        // Close mobile menu on click
+        document.querySelectorAll('.nav-link:not(.dropdown-toggle)').forEach(link => {
+            link.addEventListener('click', () => {
+                const navbarCollapse = document.getElementById('navbarNav');
+                if (navbarCollapse.classList.contains('show')) {
+                    new bootstrap.Collapse(navbarCollapse).toggle();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
